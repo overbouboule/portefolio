@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dorien Drouet — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0d0d0f;
+            --bg-card: #141417;
+            --bg-card2: #1a1a1f;
+            --accent: #e8ff47;
+            --accent2: #47ffe8;
+            --text: #f0ede8;
+            --text-muted: #8a8882;
+            --border: rgba(255,255,255,0.07);
+            --font-title: 'Syne', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 16px;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: rgba(13,13,15,0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            font-family: var(--font-title);
+            font-weight: 800;
+            font-size: 18px;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links { display: flex; gap: 36px; list-style: none; }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover { color: var(--text); }
+
+        /* HERO */
+        #accueil {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 120px 60px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-circle {
+            position: absolute; top: -200px; right: -200px;
+            width: 700px; height: 700px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(232,255,71,0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-bg-circle2 {
+            position: absolute; bottom: -150px; left: -100px;
+            width: 500px; height: 500px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(71,255,232,0.04) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-tag {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(232,255,71,0.08);
+            border: 1px solid rgba(232,255,71,0.2);
+            border-radius: 100px; padding: 6px 16px;
+            font-size: 13px; color: var(--accent); font-weight: 500;
+            margin-bottom: 32px; width: fit-content;
+            opacity: 0; animation: fadeUp 0.6s ease 0.2s forwards;
+        }
+
+        .hero-tag::before {
+            content: ''; width: 6px; height: 6px;
+            background: var(--accent); border-radius: 50%;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.8); }
+        }
+
+        .hero-name {
+            font-family: var(--font-title);
+            font-size: clamp(48px, 7vw, 100px);
+            font-weight: 800; line-height: 0.95;
+            letter-spacing: -3px; margin-bottom: 32px;
+            opacity: 0; animation: fadeUp 0.6s ease 0.35s forwards;
+        }
+
+        .hero-name span {
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(240,237,232,0.3);
+        }
+
+        .hero-desc {
+            font-size: 18px; color: var(--text-muted); font-weight: 300;
+            max-width: 560px; margin-bottom: 48px;
+            opacity: 0; animation: fadeUp 0.6s ease 0.5s forwards;
+        }
+
+        .hero-desc strong { color: var(--text); font-weight: 500; }
+
+        .hero-cta {
+            display: flex; gap: 16px; flex-wrap: wrap;
+            opacity: 0; animation: fadeUp 0.6s ease 0.65s forwards;
+        }
+
+        .btn-primary {
+            background: var(--accent); color: #0d0d0f;
+            padding: 14px 32px; border-radius: 100px;
+            text-decoration: none; font-weight: 600; font-size: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(232,255,71,0.25);
+        }
+
+        .btn-secondary {
+            background: transparent; color: var(--text);
+            padding: 14px 32px; border-radius: 100px;
+            text-decoration: none; font-weight: 400; font-size: 15px;
+            border: 1px solid var(--border);
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.04);
+        }
+
+        .hero-scroll {
+            position: absolute; bottom: 40px; left: 60px;
+            display: flex; align-items: center; gap: 12px;
+            font-size: 12px; color: var(--text-muted);
+            letter-spacing: 0.1em; text-transform: uppercase;
+            opacity: 0; animation: fadeUp 0.6s ease 0.9s forwards;
+        }
+
+        .hero-scroll::before {
+            content: ''; width: 40px; height: 1px; background: var(--text-muted);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* SECTIONS */
+        section { padding: 100px 60px; }
+
+        .section-label {
+            font-size: 12px; font-weight: 500; color: var(--accent);
+            letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-family: var(--font-title);
+            font-size: clamp(32px, 4vw, 52px);
+            font-weight: 700; letter-spacing: -1.5px;
+            line-height: 1.05; margin-bottom: 60px;
+        }
+
+        /* À PROPOS */
+        #apropos { border-top: 1px solid var(--border); }
+
+        .apropos-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 80px; align-items: start;
+        }
+
+        .apropos-text p {
+            color: var(--text-muted); font-size: 17px;
+            font-weight: 300; margin-bottom: 20px;
+        }
+
+        .apropos-text p strong { color: var(--text); font-weight: 500; }
+        .apropos-text p:last-child { margin-bottom: 0; }
+
+        .apropos-side { display: flex; flex-direction: column; gap: 32px; }
+
+        .skills-block-title {
+            font-family: var(--font-title);
+            font-size: 14px; font-weight: 600;
+            color: var(--text-muted); letter-spacing: 0.08em;
+            text-transform: uppercase; margin-bottom: 14px;
+        }
+
+        .skills-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+
+        .skill-tag {
+            background: var(--bg-card2);
+            border: 1px solid var(--border);
+            border-radius: 8px; padding: 8px 16px;
+            font-size: 14px; color: var(--text-muted);
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .skill-tag:hover { border-color: rgba(232,255,71,0.3); color: var(--text); }
+
+        .skill-tag.accent {
+            background: rgba(232,255,71,0.07);
+            border-color: rgba(232,255,71,0.2);
+            color: var(--accent);
+        }
+
+        .learning-box {
+            background: rgba(71,255,232,0.05);
+            border: 1px solid rgba(71,255,232,0.15);
+            border-radius: 12px; padding: 20px 24px;
+        }
+
+        .learning-box p { font-size: 14px; color: var(--accent2); }
+        .learning-box p::before { content: '→ '; font-weight: 600; }
+
+        /* QUALITÉS */
+        .qualites-grid {
+            display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;
+        }
+
+        .qualite-tag {
+            background: rgba(71,255,232,0.06);
+            border: 1px solid rgba(71,255,232,0.15);
+            border-radius: 100px; padding: 8px 20px;
+            font-size: 14px; color: var(--accent2);
+        }
+
+        /* PROJETS */
+        #projets { border-top: 1px solid var(--border); }
+
+        .projets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+        }
+
+        .projet-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px; padding: 32px;
+            transition: border-color 0.3s, transform 0.3s;
+            position: relative; overflow: hidden;
+        }
+
+        .projet-card::before {
+            content: ''; position: absolute;
+            top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            opacity: 0; transition: opacity 0.3s;
+        }
+
+        .projet-card:hover { border-color: rgba(255,255,255,0.12); transform: translateY(-4px); }
+        .projet-card:hover::before { opacity: 1; }
+
+        .projet-num {
+            font-family: var(--font-title); font-size: 13px;
+            font-weight: 600; color: var(--accent);
+            letter-spacing: 0.1em; margin-bottom: 20px;
+        }
+
+        .projet-title {
+            font-family: var(--font-title); font-size: 22px;
+            font-weight: 700; letter-spacing: -0.5px; margin-bottom: 12px;
+        }
+
+        .projet-desc {
+            color: var(--text-muted); font-size: 15px;
+            font-weight: 300; line-height: 1.6; margin-bottom: 28px;
+        }
+
+        .projet-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+
+        .projet-tag {
+            background: rgba(232,255,71,0.07); color: var(--accent);
+            font-size: 12px; font-weight: 500;
+            padding: 4px 12px; border-radius: 100px;
+        }
+
+        .projet-link {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: var(--text-muted); text-decoration: none;
+            font-size: 14px; transition: color 0.2s;
+        }
+
+        .projet-link:hover { color: var(--text); }
+        .projet-link svg { width: 16px; height: 16px; }
+
+        /* CONTACT */
+        #contact { border-top: 1px solid var(--border); }
+
+        .contact-inner {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 80px; align-items: start;
+        }
+
+        .contact-left p {
+            color: var(--text-muted); font-size: 17px;
+            font-weight: 300; max-width: 380px; margin-bottom: 40px;
+        }
+
+        .contact-links { display: flex; flex-direction: column; gap: 16px; }
+
+        .contact-link {
+            display: flex; align-items: center; gap: 16px;
+            text-decoration: none; color: var(--text); font-size: 15px;
+            padding: 16px 20px; background: var(--bg-card);
+            border: 1px solid var(--border); border-radius: 12px;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .contact-link:hover { border-color: rgba(255,255,255,0.15); transform: translateX(4px); }
+
+        .contact-link-icon {
+            width: 36px; height: 36px;
+            background: rgba(232,255,71,0.08);
+            border-radius: 8px; display: flex;
+            align-items: center; justify-content: center;
+            color: var(--accent); font-size: 16px; flex-shrink: 0;
+            font-weight: 600;
+        }
+
+        .contact-link-info { display: flex; flex-direction: column; }
+
+        .contact-link-label {
+            font-size: 12px; color: var(--text-muted);
+            font-weight: 400; margin-bottom: 2px;
+        }
+
+        .contact-cta {
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: flex-start;
+        }
+
+        .contact-big {
+            font-family: var(--font-title);
+            font-size: clamp(40px, 5vw, 72px);
+            font-weight: 800; letter-spacing: -2px;
+            line-height: 1; margin-bottom: 32px;
+        }
+
+        .contact-big span { color: var(--accent); }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 32px 60px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        footer p { color: var(--text-muted); font-size: 13px; }
+
+        footer a {
+            color: var(--text-muted); text-decoration: none;
+            font-size: 13px; transition: color 0.2s;
+        }
+
+        footer a:hover { color: var(--text); }
+
+        /* REVEAL */
+        .reveal {
+            opacity: 0; transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            nav { padding: 16px 24px; }
+            .nav-links { display: none; }
+            #accueil, section { padding-left: 24px; padding-right: 24px; }
+            .hero-scroll { left: 24px; }
+            .apropos-grid, .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+            footer { flex-direction: column; gap: 12px; padding: 24px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#accueil" class="nav-logo">Portfolio</a>
+        <ul class="nav-links">
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#apropos">À propos</a></li>
+            <li><a href="#projets">Projets</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="accueil">
+        <div class="hero-bg-circle"></div>
+        <div class="hero-bg-circle2"></div>
+
+        <div class="hero-tag">Étudiant ingénieur informatique</div>
+
+        <h1 class="hero-name">
+            Dorien<br>
+            <span>Drouet</span>
+        </h1>
+
+        <p class="hero-desc">
+            Passionné par les <strong>nouvelles technologies</strong> et l'apprentissage continu.
+            Je développe progressivement mes compétences en informatique et en <strong>développement web</strong>.
+        </p>
+
+        <div class="hero-cta">
+            <a href="#projets" class="btn-primary">Voir mes projets</a>
+            <a href="#contact" class="btn-secondary">Me contacter</a>
+        </div>
+
+
+    </section>
+
+    <section id="apropos">
+        <div class="reveal">
+            <p class="section-label">01 — À propos</p>
+            <h2 class="section-title">Qui suis-je ?</h2>
+        </div>
+
+        <div class="apropos-grid reveal">
+            <div class="apropos-text">
+                <p>
+                    Je m'appelle <strong>Dorien Drouet</strong> et je suis actuellement étudiant ingénieur en informatique.
+                    Passionné par les nouvelles technologies, je développe progressivement mes connaissances
+                    dans différents domaines de l'informatique et du développement web.
+                </p>
+                <p>
+                    À travers mes études et mes projets, j'acquiers des compétences techniques et méthodologiques
+                    qui me permettent de travailler de manière <strong>rigoureuse et organisée</strong>.
+                </p>
+                <p>
+                    Curieux et autonome, j'aime apprendre de nouvelles choses et relever des défis,
+                    que ce soit en travaillant seul ou en équipe.
+                </p>
+
+                <div style="margin-top: 32px;">
+                    <p class="skills-block-title" style="margin-bottom:14px;">Qualités personnelles</p>
+                    <div class="qualites-grid">
+                        <span class="qualite-tag">Rigueur</span>
+                        <span class="qualite-tag">Esprit d'analyse</span>
+                        <span class="qualite-tag">Curiosité</span>
+                        <span class="qualite-tag">Autonomie</span>
+                        <span class="qualite-tag">Travail en équipe</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="apropos-side">
+
+                <div>
+                    <p class="skills-block-title">Développement web</p>
+                    <div class="skills-grid">
+                        <span class="skill-tag accent">HTML</span>
+                        <span class="skill-tag accent">CSS</span>
+                        <span class="skill-tag accent">JavaScript</span>
+                        <span class="skill-tag">Responsive design</span>
+                        <span class="skill-tag">Sites web simples</span>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="skills-block-title">Programmation</p>
+                    <div class="skills-grid">
+                        <span class="skill-tag">Algorithmique</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Développement d'apps</span>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="skills-block-title">Informatique générale</p>
+                    <div class="skills-grid">
+                        <span class="skill-tag">Bases de données</span>
+                        <span class="skill-tag">Réseaux</span>
+                        <span class="skill-tag">Gestion de projet</span>
+                        <span class="skill-tag">Analyse & conception</span>
+                        <span class="skill-tag">Git / GitHub</span>
+                    </div>
+                </div>
+
+                <div class="learning-box">
+                    <p>En ce moment j'approfondis : JavaScript & développement web</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="projets">
+        <div class="reveal">
+            <p class="section-label">02 — Projets</p>
+            <h2 class="section-title">Ce que j'ai créé</h2>
+        </div>
+
+        <div class="projets-grid">
+
+            <div class="projet-card reveal">
+                <p class="projet-num">PROJET 01</p>
+                <h3 class="projet-title">Échiquier numérique</h3>
+                <p class="projet-desc">
+                    Affichage d'un plateau d'échecs complet avec toutes les pièces
+                    correctement positionnées, réalisé entièrement en HTML et CSS pur. Projet scolaire.
+                </p>
+                <div class="projet-tags">
+                    <span class="projet-tag">HTML</span>
+                    <span class="projet-tag">CSS</span>
+                    <span class="projet-tag">Projet scolaire</span>
+                </div>
+                <a href="LIEN_GITHUB_ECHIQUIER" class="projet-link" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                    </svg>
+                    Voir sur GitHub
+                </a>
+            </div>
+
+            <div class="projet-card reveal">
+                <p class="projet-num">PROJET 02</p>
+                <h3 class="projet-title">WonderShelf — Bibliothèque en ligne</h3>
+                <p class="projet-desc">
+                    Site web pour une bibliothèque associative avec catalogue de livres, navigation,
+                    page de connexion et footer. Réalisé en HTML et CSS. Projet scolaire en équipe.
+                </p>
+                <div class="projet-tags">
+                    <span class="projet-tag">HTML</span>
+                    <span class="projet-tag">CSS</span>
+                    <span class="projet-tag">Travail en équipe</span>
+                    <span class="projet-tag">Projet scolaire</span>
+                </div>
+                <a href="LIEN_GITHUB_WONDERSHELF" class="projet-link" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                    </svg>
+                    Voir sur GitHub
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-inner">
+            <div class="contact-left reveal">
+                <p class="section-label">03 — Contact</p>
+                <p>
+                    Tu veux me contacter ou simplement voir mon travail ?
+                    Retrouve-moi ici :
+                </p>
+
+                <div class="contact-links">
+                    <a href="mailto:TONEMAIL@exemple.com" class="contact-link">
+                        <div class="contact-link-icon">✉</div>
+                        <div class="contact-link-info">
+                            <span class="contact-link-label">Email</span>
+                            <span>TONEMAIL@exemple.com</span>
+                        </div>
+                    </a>
+
+                    <a href="LIEN_LINKEDIN" class="contact-link" target="_blank">
+                        <div class="contact-link-icon">in</div>
+                        <div class="contact-link-info">
+                            <span class="contact-link-label">LinkedIn</span>
+                            <span>Dorien Drouet</span>
+                        </div>
+                    </a>
+
+                    <a href="LIEN_GITHUB_PROFIL" class="contact-link" target="_blank">
+                        <div class="contact-link-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.167 6.839 9.49.5.09.682-.218.682-.482 0-.237-.009-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.645.35-1.085.636-1.334-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.03-2.683-.103-.254-.447-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.548 9.548 0 0112 6.836c.85.004 1.705.114 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.393.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.577.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+                            </svg>
+                        </div>
+                        <div class="contact-link-info">
+                            <span class="contact-link-label">GitHub</span>
+                            <span>github.com/tonpseudo</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="contact-cta reveal">
+                <div class="contact-big">
+                    Travaillons<br><span>ensemble.</span>
+                </div>
+                <a href="mailto:TONEMAIL@exemple.com" class="btn-primary">M'envoyer un email</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 — Dorien Drouet</p>
+        <a href="#accueil">Retour en haut ↑</a>
+    </footer>
+
+    <script>
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 100);
+                }
+            });
+        }, { threshold: 0.1 });
+        reveals.forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
